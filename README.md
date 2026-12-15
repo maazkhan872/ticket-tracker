@@ -4,6 +4,18 @@ A simple ticket management application built with **Python, FastAPI, SQLite, and
 
 This project allows users to create tickets, view all tickets, and update their status through a web interface.
 
+## User Interface
+
+The application includes a Streamlit-based graphical user interface (GUI).
+
+Users can:
+- Create new tickets by entering a title, description, and priority.
+- View all existing tickets.
+- Check ticket details and current status.
+- Change ticket status from `open` to `in_progress` or `done`.
+
+The Streamlit frontend communicates with the FastAPI backend using HTTPX.
+
 ## Features
 
 - Create tickets with a title, description, and priority.

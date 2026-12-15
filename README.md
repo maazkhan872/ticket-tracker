@@ -1,50 +1,130 @@
-# Mini Task/Ticket Tracker (Class 5 Starter Repo)
+# Mini Ticket Tracker
 
-Starter repository for Module 1 Class 5 (TA-led Integration Sprint).
+A simple ticket management application built with **Python, FastAPI, SQLite, and Streamlit**.
 
-## Setup (from inside `08_class5_starter_repo/`)
+This project allows users to create tickets, view all tickets, and update their status through a web interface.
 
-*(Tip: if you already activated `week1/day2/.venv`, you can reuse it via `source ../.venv/bin/activate` on macOS/Linux or `source ../.venv/Scripts/activate` on Windows Git Bash, or create a standalone `.venv` below.)*
+## Features
 
-### Option A: Standard Python `venv` + `pip`
+- Create tickets with a title, description, and priority.
+- View all created tickets.
+- Update ticket status using the PATCH API.
+- Manage ticket statuses: `open`, `in_progress`, and `done`.
+- Validate ticket titles and priorities.
+- Handle errors, including tickets that do not exist.
+- Store ticket records in an SQLite database.
+- Interactive Streamlit user interface.
+- Automated API testing using Pytest.
+
+## Technologies Used
+
+- Python
+- FastAPI
+- SQLite
+- Streamlit
+- Pydantic
+- HTTPX
+- Pytest
+
+## Project Structure
+
+```text
+ticket-tracker/
+│
+├── app/
+│   ├── __init__.py
+│   ├── db.py
+│   ├── main.py
+│   └── schemas.py
+│
+├── tests/
+│   └── test_tickets.py
+│
+├── ui/
+│   └── streamlit_app.py
+│
+├── .env.example
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/maazkhan872/ticket-tracker.git
+cd ticket-tracker
+```
+
+### 2. Create a virtual environment
+
+**Windows:**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows Git Bash: source .venv/Scripts/activate | PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-Then create `.env` (in VS Code: create `.env` and copy the 2 lines from `.env.example`, or run `cp .env.example .env`).
-
-### Option B: `uv`
-```bash
-uv venv
 source .venv/bin/activate
-uv pip install -r requirements.txt
 ```
 
-## Run the App (Two Terminals, activate `.venv` in both!)
-Start the FastAPI backend (Terminal 1):
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file by copying `.env.example` and keep the same variable names.
+
+### 5. Run the FastAPI backend
+
 ```bash
 uvicorn app.main:app --reload
 ```
-*(Why `app.main:app`? Because `app/` has an `__init__.py` file, making it a Python package!)*  
-Open Swagger API docs at `http://127.0.0.1:8000/docs`.
 
-Start the Streamlit UI (Terminal 2 — remember to activate `.venv` first):
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+### 6. Run the Streamlit frontend
+
+Open another terminal, activate the virtual environment, and run:
+
 ```bash
-streamlit run ui/streamlit_app.py
+python -m streamlit run ui/streamlit_app.py
 ```
-- Browser UI: `http://localhost:8501`
-- Inspect `tickets.db`: install **SQLite Viewer** (`qwtel.sqlite-viewer`) in VS Code, or run `sqlite3 -header -column tickets.db "SELECT * FROM tickets;"`.
+
+Open the application at:
+
+http://localhost:8501
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check API health |
+| POST | `/tickets` | Create a ticket |
+| GET | `/tickets` | Retrieve all tickets |
+| PATCH | `/tickets/{ticket_id}` | Update ticket status or priority |
 
 ## Run Tests
-```bash
-pytest -v
-```
-Baseline out of the box: **2 passed, 3 skipped**.
 
-## Student TODO Checklist
-1. Implement `update_ticket()` in `app/db.py` using parameterized SQL (`?` placeholders).
-2. Implement `PATCH /tickets/{ticket_id}` in `app/main.py` (return HTTP `404` when the ticket ID does not exist).
-3. Add status update controls in `ui/streamlit_app.py` so users can update a ticket from Streamlit.
-4. Remove the `@pytest.mark.skip(...)` decorators in `tests/test_tickets.py` and make all 5 tests pass.
-5. Keep `.env`, `.venv/`, and `*.db` out of Git, and update this `README.md` with any stretch features you added.
+```bash
+python -m pytest -v
+```
+
+All 5 implemented tests pass.
+
+## Author
+
+**Maaz Khan**
+
+GitHub: https://github.com/maazkhan872

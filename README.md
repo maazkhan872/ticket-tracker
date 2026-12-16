@@ -37,6 +37,50 @@ Interactive GUI built with Streamlit.
 
 Automated API testing using Pytest.
 
+Graphical User Interface (GUI)
+
+The application includes a user-friendly interface developed with Streamlit.
+
+1. Create New Ticket
+
+Users can create a ticket by providing:
+
+Title: A short description of the issue.
+
+Description: Additional details about the issue.
+
+Priority: Select low, medium, or high.
+
+After clicking the Create Ticket button, the ticket is submitted to the FastAPI backend and stored in the SQLite database.
+
+2. View All Tickets
+
+The GUI displays all created tickets, including:
+
+Ticket ID
+
+Ticket title
+
+Priority
+
+Current status
+
+Description
+
+3. Update Ticket Status
+
+Users can change the status of an existing ticket using a dropdown menu.
+
+Available statuses:
+
+open
+
+in_progress
+
+done
+
+Clicking the Update Status button sends a PATCH request to the backend. The interface refreshes to display the updated status.
+
 ## Technologies Used
 
 - Python

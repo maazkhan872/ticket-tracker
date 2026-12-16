@@ -18,15 +18,24 @@ The Streamlit frontend communicates with the FastAPI backend using HTTPX.
 
 ## Features
 
-- Create tickets with a title, description, and priority.
-- View all created tickets.
-- Update ticket status using the PATCH API.
-- Manage ticket statuses: `open`, `in_progress`, and `done`.
-- Validate ticket titles and priorities.
-- Handle errors, including tickets that do not exist.
-- Store ticket records in an SQLite database.
-- Interactive Streamlit user interface.
-- Automated API testing using Pytest.
+
+Create tickets with a title, description, and priority.
+
+View all available tickets.
+
+Update ticket status and priority through the API.
+
+Manage ticket statuses: open, in_progress, and done.
+
+Validate ticket titles and priorities.
+
+Handle errors, including requests for tickets that do not exist.
+
+Store ticket records in an SQLite database.
+
+Interactive GUI built with Streamlit.
+
+Automated API testing using Pytest.
 
 ## Technologies Used
 

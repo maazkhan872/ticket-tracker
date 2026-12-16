@@ -81,6 +81,20 @@ done
 
 Clicking the Update Status button sends a PATCH request to the backend. The interface refreshes to display the updated status.
 
+Application Workflow
+
+The user interacts with the Streamlit GUI.
+
+HTTPX sends HTTP requests to the FastAPI backend.
+
+FastAPI processes requests and validates input using Pydantic schemas.
+
+The database module performs operations on the SQLite database.
+
+The API returns the response to the Streamlit interface.
+
+The GUI displays the latest ticket information.
+
 ## Technologies Used
 
 - Python
